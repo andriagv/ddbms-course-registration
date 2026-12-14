@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+data/*.db
+data/*.log
+data/*.db-journal
+.DS_Store
