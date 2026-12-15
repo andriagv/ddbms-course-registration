@@ -41,8 +41,8 @@ No third-party packages are required (Python 3.10+).
 ## Roadmap
 
 - [x] Schema (DDL) and sample data (DML), fragmentation
-- [ ] Node storage with write-ahead log (WAL)
-- [ ] Lock manager: S/X locks, strict 2PL
+- [x] Node storage with write-ahead log (WAL)
+- [x] Lock manager: S/X locks, strict 2PL
 - [ ] Coordinator: two-phase commit, RBAC, audit log
 - [ ] Read replica with staleness detection
 - [ ] Distributed queries (JOIN, global aggregation)
