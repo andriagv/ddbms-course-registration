@@ -33,7 +33,7 @@ Fragmentation:
 ## Usage
 
 ```bash
-python3 seed.py      # create node databases with sample data
+python3 seed.py      # create node databases with sample data (resets everything)
 ```
 
 No third-party packages are required (Python 3.10+).
@@ -43,7 +43,7 @@ No third-party packages are required (Python 3.10+).
 - [x] Schema (DDL) and sample data (DML), fragmentation
 - [x] Node storage with write-ahead log (WAL)
 - [x] Lock manager: S/X locks, strict 2PL
-- [ ] Coordinator: two-phase commit, RBAC, audit log
+- [x] Coordinator: two-phase commit, RBAC, audit log
 - [ ] Read replica with staleness detection
 - [ ] Distributed queries (JOIN, global aggregation)
 - [ ] Crash test: REDO / UNDO recovery
