@@ -3,6 +3,9 @@
 Node_A  -> data/node_a.db    (fragment faculty = 'CS')
 Node_B  -> data/node_b.db    (fragment faculty = 'BUS')
 Replica -> data/replica_a.db (initial copy of Node_A)
+
+Running it again resets everything: databases, WAL files and the
+coordinator's audit log / 2PC decisions.
 """
 
 import os
@@ -16,6 +19,7 @@ NODES = {
     "Node_B": {"path": os.path.join(DATA_DIR, "node_b.db"), "fragment": "BUS"},
 }
 REPLICA_PATH = os.path.join(DATA_DIR, "replica_a.db")
+RESET_FILES = ["wal_node_a.log", "wal_node_b.log", "coordinator.db"]
 
 # ---------------------------------------------------------------------------
 # Global sample data. Each row is routed to a node by its fragment predicate.
@@ -97,6 +101,7 @@ def create_replica():
     dst = sqlite3.connect(REPLICA_PATH)
     src.backup(dst)
     dst.execute("UPDATE Meta SET value = 'Replica_A' WHERE key = 'node_name'")
+    dst.execute("INSERT INTO Meta VALUES ('last_applied_lsn', '0')")
     dst.commit()
     src.close()
     dst.close()
@@ -138,6 +143,10 @@ def check_global_invariant():
 
 if __name__ == "__main__":
     os.makedirs(DATA_DIR, exist_ok=True)
+    for name in RESET_FILES:
+        path = os.path.join(DATA_DIR, name)
+        if os.path.exists(path):
+            os.remove(path)
     for name, node in NODES.items():
         create_node(name, node["path"], node["fragment"])
     create_replica()
