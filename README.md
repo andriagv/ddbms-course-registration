@@ -44,7 +44,7 @@ No third-party packages are required (Python 3.10+).
 - [x] Node storage with write-ahead log (WAL)
 - [x] Lock manager: S/X locks, strict 2PL
 - [x] Coordinator: two-phase commit, RBAC, audit log
-- [ ] Read replica with staleness detection
-- [ ] Distributed queries (JOIN, global aggregation)
+- [x] Read replica with staleness detection
+- [x] Distributed queries (JOIN, global aggregation)
 - [ ] Crash test: REDO / UNDO recovery
 - [ ] Demo script and presentation material
