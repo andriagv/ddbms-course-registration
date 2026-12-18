@@ -33,10 +33,31 @@ Fragmentation:
 ## Usage
 
 ```bash
-python3 seed.py      # create node databases with sample data (resets everything)
+python3 seed.py               # create node databases (resets everything)
+python3 demo.py               # run all 10 scenarios
+python3 demo.py 8             # run one scenario (here: 2PL)
+python3 crash_test.py         # kill the process mid-transaction, recover
+python3 crash_test.py --manual   # press Ctrl+C yourself ...
+python3 recover.py            # ... then recover from the WAL
 ```
 
 No third-party packages are required (Python 3.10+).
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `schema.sql` | DDL for one primary node |
+| `seed.py` | Creates the nodes and the replica, loads sample data |
+| `util.py` | Console output, crash injection |
+| `lock_manager.py` | S/X locks, strict two-phase locking |
+| `node.py` | Primary node: SQLite + WAL, 2PC participant, recovery |
+| `coordinator.py` | 2PC coordinator, RBAC, audit log |
+| `replica.py` | Asynchronous read replica, staleness detection |
+| `queries.py` | Distributed JOIN and UNION ALL aggregation |
+| `demo.py` | All scenarios, step by step |
+| `crash_test.py` / `recover.py` | Durability test: REDO / UNDO |
+| `docs/SLIDES.md` | Presentation content and diagrams |
 
 ## Roadmap
 
@@ -46,5 +67,5 @@ No third-party packages are required (Python 3.10+).
 - [x] Coordinator: two-phase commit, RBAC, audit log
 - [x] Read replica with staleness detection
 - [x] Distributed queries (JOIN, global aggregation)
-- [ ] Crash test: REDO / UNDO recovery
-- [ ] Demo script and presentation material
+- [x] Crash test: REDO / UNDO recovery
+- [x] Demo script and presentation material
